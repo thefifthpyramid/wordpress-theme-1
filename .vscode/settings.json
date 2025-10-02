@@ -1,0 +1,23 @@
+{
+    "workbench.settings.useSplitJSON": false,
+    "intelephense.stubs": [
+    "wordpress",
+    "apache",
+    "bcmath",
+    "calendar",
+    "core",
+    "curl",
+    "date",
+    "filter",
+    "gd",
+    "json",
+    "mbstring",
+    "mysqli",
+    "pcre",
+    "pdo",
+    "session",
+    "standard",
+    "xml"
+]
+
+}
