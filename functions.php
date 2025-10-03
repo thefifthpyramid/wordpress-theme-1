@@ -1,36 +1,37 @@
 <?php
-function mytheme_enqueue_assets() {
+// Start myTheme enqueue assets
+function myTheme_enqueue_assets() {
     // 🎨 CSS
-    wp_enqueue_style('mytheme-google-fonts', 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
-    wp_enqueue_style('mytheme-fontawesome', 'https://use.fontawesome.com/releases/v5.15.4/css/all.css');
-    wp_enqueue_style('mytheme-bootstrap-icons', 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css');
-    wp_enqueue_style('mytheme-animate', get_template_directory_uri() . '/lib/animate/animate.min.css');
-    wp_enqueue_style('mytheme-owl-carousel', get_template_directory_uri() . '/lib/owlcarousel/assets/owl.carousel.min.css');
-    wp_enqueue_style('mytheme-bootstrap', get_template_directory_uri() . '/css/bootstrap.min.css');
-    wp_enqueue_style('mytheme-style', get_template_directory_uri() . '/css/style.css');
+    wp_enqueue_style('myTheme-google-fonts', 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+    wp_enqueue_style('myTheme-fontAwesome', 'https://use.fontawesome.com/releases/v5.15.4/css/all.css');
+    wp_enqueue_style('myTheme-bootstrap-icons', 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css');
+    wp_enqueue_style('myTheme-animate', get_template_directory_uri() . '/lib/animate/animate.min.css');
+    // wp_enqueue_style('myTheme-owl-carousel', get_template_directory_uri() . '/lib/owlcarousel/assets/owl.carousel.min.css');
+    wp_enqueue_style('myTheme-bootstrap', get_template_directory_uri() . '/css/bootstrap.min.css');
+    wp_enqueue_style('myTheme-style', get_template_directory_uri() . '/css/style.css');
 
     // ⚡ JS
-    wp_enqueue_script('mytheme-jquery', 'https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js', array(), null, true);
+    wp_enqueue_script('myTheme-jquery', 'https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js', array(), null, true);
 
-    wp_enqueue_script('mytheme-bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js', array('mytheme-jquery'), null, true);
+    wp_enqueue_script('myTheme-bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js', array('myTheme-jquery'), null, true);
 
-    wp_enqueue_script('mytheme-wow', get_template_directory_uri() . '/lib/wow/wow.min.js', array('mytheme-jquery'), null, true);
+    wp_enqueue_script('myTheme-wow', get_template_directory_uri() . '/lib/wow/wow.min.js', array('myTheme-jquery'), null, true);
 
-    wp_enqueue_script('mytheme-owl-carousel', get_template_directory_uri() . '/lib/owlcarousel/owl.carousel.min.js', array('mytheme-jquery'), null, true);
+    // wp_enqueue_script('myTheme-owl-carousel', get_template_directory_uri() . '/lib/owlcarousel/owl.carousel.min.js', array('myTheme-jquery'), null, true);
 
-    // Must be loaded after OwlCarousel
-    wp_enqueue_script('mytheme-main', get_template_directory_uri() . '/js/main.js', array('mytheme-jquery', 'mytheme-owl-carousel', 'mytheme-wow'), null, true);
+    // My script
+    wp_enqueue_script('myTheme-main', get_template_directory_uri() . '/js/main.js', array('myTheme-jquery', 'myTheme-wow'), null, true);
 }
-add_action('wp_enqueue_scripts', 'mytheme_enqueue_assets');
+add_action('wp_enqueue_scripts', 'myTheme_enqueue_assets');
+// End myTheme enqueue assets
 
-
-// Register theme menus
-function mytheme_register_menus() {
+// Start Register theme menus
+function myTheme_register_menus() {
     register_nav_menus(array(
-        // Topbar
-        'top_left'    => 'Topbar Left Menu',
-        'top_center'  => 'Topbar Center Menu',
-        'top_right'   => 'Topbar Right Menu',
+        // TopBar
+        'top_left'    => 'TopBar Left Menu',
+        'top_center'  => 'TopBar Center Menu',
+        'top_right'   => 'TopBar Right Menu',
 
         // Navbar
         'nav_left'    => 'Navbar Left Menu',
@@ -43,8 +44,8 @@ function mytheme_register_menus() {
         'footer_4'    => 'Footer Column 4',
     ));
 }
-add_action('init', 'mytheme_register_menus');
-
+add_action('init', 'myTheme_register_menus');
+// End Register theme menus
 
 // Add custom classes to top menus links
 add_filter('nav_menu_link_attributes', 'add_link_class_to_top_menus', 10, 3);
@@ -57,6 +58,7 @@ function add_link_class_to_top_menus($atts, $item, $args) {
 
     return $atts;
 }
+
 
 class Bootstrap_Dropdown_Walker extends Walker_Nav_Menu {
 
