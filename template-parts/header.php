@@ -75,32 +75,62 @@
 
     <div class="container-fluid px-5 py-4 d-none d-lg-block">
         <div class="row gx-0 align-items-center text-center">
+            <!--  -->
             <div class="col-md-4 col-lg-3 text-center text-lg-start">
                 <div class="d-inline-flex align-items-center">
-                    <a href="" class="navbar-brand p-0">
-                        <h1 class="display-5 text-primary m-0"><i
-                                class="fas fa-shopping-bag text-secondary me-2"></i>Electro</h1>
-                        <!-- <img src="img/logo.png" alt="Logo"> -->
+                    <a href="<?php echo esc_url(home_url('/')); ?>" class="navbar-brand p-0">
+                        <?php
+                        if (has_custom_logo()) {
+                            // Logo
+                            the_custom_logo();
+                        } else { ?>
+                            <!-- name plus logo -->
+                            <h1 class="display-5 text-primary m-0">
+                                <i class="fas fa-shopping-bag text-secondary me-2"></i>
+                                <?php bloginfo('name'); ?>
+                            </h1>
+                        <?php } ?>
                     </a>
                 </div>
             </div>
+            <!--  -->
             <div class="col-md-4 col-lg-6 text-center">
-                <div class="position-relative ps-4">
-                    <div class="d-flex border rounded-pill">
-                        <input class="form-control border-0 rounded-pill w-100 py-3" type="text"
-                            data-bs-target="#dropdownToggle123" placeholder="Search Looking For?">
-                        <select class="form-select text-dark border-0 border-start rounded-0 p-3" style="width: 200px;">
-                            <option value="All Category">All Category</option>
-                            <option value="Pest Control-2">Category 1</option>
-                            <option value="Pest Control-3">Category 2</option>
-                            <option value="Pest Control-4">Category 3</option>
-                            <option value="Pest Control-5">Category 4</option>
-                        </select>
-                        <button type="button" class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;"><i
-                                class="fas fa-search"></i></button>
-                    </div>
-                </div>
-            </div>
+    <div class="position-relative ps-4">
+        <form role="search" method="get" action="<?php echo wc_get_page_permalink('shop'); ?>" class="d-flex border rounded-pill">
+            
+            <!-- حقل البحث -->
+            <input class="form-control border-0 rounded-pill w-100 py-3" 
+                   type="text" 
+                   name="s" 
+                   placeholder="Search Looking For?" 
+                   value="<?php echo get_search_query(); ?>" />
+
+            <!-- قائمة الفئات -->
+            <select class="form-select text-dark border-0 border-start rounded-0 p-3" name="product_cat" style="width: 200px;">
+                <option value="">All Category</option>
+                <?php
+                $terms = get_terms(array(
+                    'taxonomy' => 'product_cat',
+                    'hide_empty' => true,
+                ));
+                if (!empty($terms) && !is_wp_error($terms)) {
+                    foreach ($terms as $term) {
+                        echo '<option value="' . esc_attr($term->slug) . '">' . esc_html($term->name) . '</option>';
+                    }
+                }
+                ?>
+            </select>
+
+            <!-- زر البحث -->
+            <button type="submit" class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;">
+                <i class="fas fa-search"></i>
+            </button>
+
+        </form>
+    </div>
+</div>
+
+            <!--  -->
             <div class="col-md-4 col-lg-3 text-center text-lg-end">
                 <div class="d-inline-flex align-items-center">
                     <a href="#" class="text-muted d-flex align-items-center justify-content-center me-3"><span
@@ -112,6 +142,7 @@
                         <span class="text-dark ms-2">$0.00</span></a>
                 </div>
             </div>
+            <!--  -->
         </div>
     </div>
     <!-- Top bar End -->

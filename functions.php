@@ -373,5 +373,12 @@ add_action('after_setup_theme', 'register_footer_menus');
 // ##############################################################
 // Admin Bar
 add_filter('show_admin_bar', '__return_false');
+
+function add_custom_query_vars($vars) {
+    $vars[] = 's';
+    $vars[] = 'product_cat';
+    return $vars;
+}
+add_filter('query_vars', 'add_custom_query_vars');
 ?>
 
