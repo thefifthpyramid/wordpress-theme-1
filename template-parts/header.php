@@ -94,41 +94,44 @@
                 </div>
             </div>
             <!--  -->
+
+            <!-- <?php echo do_shortcode('[ivory-search id="252" title="Custom Search Form"]'); ?> -->
+
             <div class="col-md-4 col-lg-6 text-center">
-    <div class="position-relative ps-4">
-        <form role="search" method="get" action="<?php echo wc_get_page_permalink('shop'); ?>" class="d-flex border rounded-pill">
-            
-            <!-- حقل البحث -->
-            <input class="form-control border-0 rounded-pill w-100 py-3" 
-                   type="text" 
-                   name="s" 
-                   placeholder="Search Looking For?" 
-                   value="<?php echo get_search_query(); ?>" />
+                <div class="position-relative ps-4">
+                    <form role="search" method="get" action="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>" class="d-flex border rounded-pill">
 
-            <!-- قائمة الفئات -->
-            <select class="form-select text-dark border-0 border-start rounded-0 p-3" name="product_cat" style="width: 200px;">
-                <option value="">All Category</option>
-                <?php
-                $terms = get_terms(array(
-                    'taxonomy' => 'product_cat',
-                    'hide_empty' => true,
-                ));
-                if (!empty($terms) && !is_wp_error($terms)) {
-                    foreach ($terms as $term) {
-                        echo '<option value="' . esc_attr($term->slug) . '">' . esc_html($term->name) . '</option>';
-                    }
-                }
-                ?>
-            </select>
+                        <!-- حقل البحث -->
+                        <input class="form-control border-0 rounded-pill w-100 py-3"
+                            type="text"
+                            name="s"
+                            placeholder="Search Looking For?"
+                            value="<?php echo get_search_query(); ?>" />
 
-            <!-- زر البحث -->
-            <button type="submit" class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;">
-                <i class="fas fa-search"></i>
-            </button>
+                        <!-- قائمة الفئات -->
+                        <select class="form-select text-dark border-0 border-start rounded-0 p-3" name="product_cat" style="width: 200px;">
+                            <option value="">All Category</option>
+                            <?php
+                            $terms = get_terms(array(
+                                'taxonomy' => 'product_cat',
+                                'hide_empty' => true,
+                            ));
+                            if (!empty($terms) && !is_wp_error($terms)) {
+                                foreach ($terms as $term) {
+                                    echo '<option value="' . esc_attr($term->slug) . '">' . esc_html($term->name) . '</option>';
+                                }
+                            }
+                            ?>
+                        </select>
 
-        </form>
-    </div>
-</div>
+                        <!-- زر البحث -->
+                        <button type="submit" class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;">
+                            <i class="fas fa-search"></i>
+                        </button>
+
+                    </form>
+                </div>
+            </div>
 
             <!--  -->
             <div class="col-md-4 col-lg-3 text-center text-lg-end">
@@ -137,9 +140,16 @@
                             class="rounded-circle btn-md-square border"><i class="fas fa-random"></i></i></a>
                     <a href="#" class="text-muted d-flex align-items-center justify-content-center me-3"><span
                             class="rounded-circle btn-md-square border"><i class="fas fa-heart"></i></a>
-                    <a href="#" class="text-muted d-flex align-items-center justify-content-center"><span
-                            class="rounded-circle btn-md-square border"><i class="fas fa-shopping-cart"></i></span>
-                        <span class="text-dark ms-2">$0.00</span></a>
+                   <!--  -->
+                            <a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="text-muted d-flex align-items-center justify-content-center">
+    <span class="rounded-circle btn-md-square border">
+        <i class="fas fa-shopping-cart"></i>
+    </span>
+    <span class="text-dark ms-2">
+        <?php echo WC()->cart->get_cart_subtotal(); ?>
+    </span>
+</a>
+<!--  -->
                 </div>
             </div>
             <!--  -->

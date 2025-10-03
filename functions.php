@@ -374,11 +374,17 @@ add_action('after_setup_theme', 'register_footer_menus');
 // Admin Bar
 add_filter('show_admin_bar', '__return_false');
 
-function add_custom_query_vars($vars) {
-    $vars[] = 's';
-    $vars[] = 'product_cat';
-    return $vars;
+// منع الثيم من إعادة توجيه البحث إلى الصفحة الرئيسية
+add_action('template_redirect', 'mytheme_fix_search_redirect');
+function mytheme_fix_search_redirect() {
+    if (is_search() && !is_admin()) {
+        global $wp_query;
+        // منع الصفحة الرئيسية من الظهور عند البحث
+        $wp_query->is_page = false;
+        $wp_query->is_home = false;
+        $wp_query->is_archive = true;
+    }
 }
-add_filter('query_vars', 'add_custom_query_vars');
+
 ?>
 
