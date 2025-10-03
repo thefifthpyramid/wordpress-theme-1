@@ -48,6 +48,8 @@ function myTheme_register_menus() {
 }
 add_action('init', 'myTheme_register_menus');
 // End Register theme menus
+
+
 // ##############################################################
 
 // Add custom classes to top menus links
@@ -345,11 +347,7 @@ function myTheme_products_tabs_shortcode() {
 }
 add_shortcode('my_products_tabs', 'myTheme_products_tabs_shortcode');
 
-?>
 
-<!-- ############################################################## -->
-<!-- WooCommerce -->
-<?php
 if ( ! class_exists( 'WooCommerce' ) ) {
     add_action( 'admin_notices', function() {
         echo '<div class="error"><p><strong>
@@ -408,6 +406,4 @@ function remove_cart_item() {
     wp_die();
 }
 
-
 ?>
-
