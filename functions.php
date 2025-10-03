@@ -1,4 +1,5 @@
 <?php
+// ##############################################################
 // Start myTheme enqueue assets
 function myTheme_enqueue_assets() {
     // 🎨 CSS
@@ -24,6 +25,7 @@ function myTheme_enqueue_assets() {
 }
 add_action('wp_enqueue_scripts', 'myTheme_enqueue_assets');
 // End myTheme enqueue assets
+// ##############################################################
 
 // Start Register theme menus
 function myTheme_register_menus() {
@@ -46,6 +48,7 @@ function myTheme_register_menus() {
 }
 add_action('init', 'myTheme_register_menus');
 // End Register theme menus
+// ##############################################################
 
 // Add custom classes to top menus links
 add_filter('nav_menu_link_attributes', 'add_link_class_to_top_menus', 10, 3);
@@ -58,8 +61,10 @@ function add_link_class_to_top_menus($atts, $item, $args) {
 
     return $atts;
 }
+// End Add custom classes to top menus links
+// ##############################################################
 
-
+// Start Bootstrap_Dropdown_Walker
 class Bootstrap_Dropdown_Walker extends Walker_Nav_Menu {
 
     // Start submenu
@@ -108,6 +113,8 @@ class Bootstrap_Dropdown_Walker extends Walker_Nav_Menu {
     }
 }
 
+// End Bootstrap_Dropdown_Walker
+// ##############################################################
 
 class Categories_Walker extends Walker_Nav_Menu {
     function start_el(&$output, $item, $depth = 0, $args = array(), $id = 0) {
@@ -122,6 +129,7 @@ class Categories_Walker extends Walker_Nav_Menu {
 }
 
 
+// ##############################################################
 class Bootstrap_Walker extends Walker_Nav_Menu {
     function start_lvl(&$output, $depth = 0, $args = array()) {
         $output .= '<div class="dropdown-menu m-0">';
@@ -154,6 +162,7 @@ add_filter('nav_menu_link_attributes', function($atts, $item, $args){
     return $atts;
 }, 10, 3);
 
+// ##############################################################
 
 // Show only 6 bestseller products
 function mytheme_bestseller_products_shortcode() {
@@ -237,7 +246,7 @@ add_shortcode('bestseller_products', 'mytheme_bestseller_products_shortcode');
 
 
 // Show 6 products from categories with tabs
-function mytheme_products_tabs_shortcode() {
+function myTheme_products_tabs_shortcode() {
     ob_start(); ?>
     
     <div class="container-fluid product py-5">
@@ -334,11 +343,11 @@ function mytheme_products_tabs_shortcode() {
     <?php
     return ob_get_clean();
 }
-add_shortcode('my_products_tabs', 'mytheme_products_tabs_shortcode');
+add_shortcode('my_products_tabs', 'myTheme_products_tabs_shortcode');
 
 ?>
 
-
+<!-- ############################################################## -->
 <!-- WooCommerce -->
 <?php
 if ( ! class_exists( 'WooCommerce' ) ) {
@@ -350,7 +359,8 @@ if ( ! class_exists( 'WooCommerce' ) ) {
         </strong></p></div>';
     });
 }
-//footer
+// ##############################################################
+//footer menus
 function register_footer_menus() {
     register_nav_menus(array(
         'footer_customer_service' => __('Footer Customer Service Menu'),
@@ -360,6 +370,8 @@ function register_footer_menus() {
 }
 add_action('after_setup_theme', 'register_footer_menus');
 
+// ##############################################################
+// Admin Bar
 add_filter('show_admin_bar', '__return_false');
 ?>
 
