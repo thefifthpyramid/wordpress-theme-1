@@ -153,6 +153,6 @@
 
     <!-- JavaScript Libraries -->
     
-<?php wp_footer(); ?>
+<?php echo wp_footer(); ?>
 </body>
 </html>

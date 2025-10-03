@@ -173,7 +173,28 @@
     });
 
 
-   
+
+
+    //Ajax - cart function
+    // function updateCartLink() {
+    //     $.ajax({
+    //         url: wc_add_to_cart_params.ajax_url,
+    //         type: 'POST',
+    //         data: { action: 'get_cart_link_subtotal' },
+    //         success: function(response){
+    //             $('a[href="<?php echo esc_url(wc_get_cart_url()); ?>"] span.text-dark').text(response.subtotal);
+    //         }
+    //     });
+    // }
+
+
+    
+    // $(document.body).on('updated_cart_totals added_to_cart removed_from_cart', function(){
+    //     updateCartLink();
+    // });
+
+    // // 
+    // updateCartLink();
 
 })(jQuery);
 
@@ -241,3 +262,59 @@ document.addEventListener("DOMContentLoaded", function() {
     window.addEventListener("resize", updateCarousel);
     updateCarousel();
 });
+
+
+
+jQuery(document).ready(function($){
+
+    // - nad + btn
+   $(document).off('click', '.qty-btn').on('click', '.qty-btn', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+
+    var action = $(this).data('action');
+    var cart_item = $(this).data('cart-item');
+    var input = $('.cart-qty-input[data-cart-item="'+cart_item+'"]');
+    var qty = parseInt(input.val());
+
+    if(action === 'plus') qty++;
+    if(action === 'minus' && qty > 1) qty--;
+
+    input.val(qty);
+
+    $.ajax({
+        url: wc_add_to_cart_params.ajax_url,
+        type: 'POST',
+        data: {
+            action: 'update_cart_item_qty',
+            cart_item_key: cart_item,
+            quantity: qty
+        },
+        success: function(response){
+            location.reload();
+        }
+    });
+});
+
+
+    // deleting btn
+    $(document).off('click', '.remove-cart-item').on('click', '.remove-cart-item', function(e){
+        e.preventDefault();
+
+        var cart_item = $(this).data('cart-item');
+
+        $.ajax({
+            url: wc_add_to_cart_params.ajax_url,
+            type: 'POST',
+            data: {
+                action: 'remove_cart_item',
+                cart_item_key: cart_item
+            },
+            success: function(response){
+                location.reload();
+            }
+        });
+    });
+
+});
+

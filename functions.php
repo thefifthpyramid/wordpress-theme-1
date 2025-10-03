@@ -386,5 +386,28 @@ function mytheme_fix_search_redirect() {
     }
 }
 
+
+// cart page - updating the products number
+add_action('wp_ajax_update_cart_item_qty', 'update_cart_item_qty');
+add_action('wp_ajax_nopriv_update_cart_item_qty', 'update_cart_item_qty');
+function update_cart_item_qty() {
+    $cart_item_key = sanitize_text_field($_POST['cart_item_key']);
+    $quantity = intval($_POST['quantity']);
+    if($quantity >= 1){
+        WC()->cart->set_quantity($cart_item_key, $quantity, true);
+    }
+    wp_die();
+}
+
+// cart page - deleting product
+add_action('wp_ajax_remove_cart_item', 'remove_cart_item');
+add_action('wp_ajax_nopriv_remove_cart_item', 'remove_cart_item');
+function remove_cart_item() {
+    $cart_item_key = sanitize_text_field($_POST['cart_item_key']);
+    WC()->cart->remove_cart_item($cart_item_key);
+    wp_die();
+}
+
+
 ?>
 

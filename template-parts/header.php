@@ -140,16 +140,16 @@
                             class="rounded-circle btn-md-square border"><i class="fas fa-random"></i></i></a>
                     <a href="#" class="text-muted d-flex align-items-center justify-content-center me-3"><span
                             class="rounded-circle btn-md-square border"><i class="fas fa-heart"></i></a>
-                   <!--  -->
-                            <a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="text-muted d-flex align-items-center justify-content-center">
-    <span class="rounded-circle btn-md-square border">
-        <i class="fas fa-shopping-cart"></i>
-    </span>
-    <span class="text-dark ms-2">
-        <?php echo WC()->cart->get_cart_subtotal(); ?>
-    </span>
-</a>
-<!--  -->
+                    <!--  -->
+                    <a href="<?php echo esc_url(wc_get_cart_url()); ?>" class="text-muted d-flex align-items-center justify-content-center">
+                        <span class="rounded-circle btn-md-square border">
+                            <i class="fas fa-shopping-cart"></i>
+                        </span>
+                        <span class="text-dark ms-2">
+                            <?php echo WC()->cart->get_cart_subtotal(); ?>
+                        </span>
+                    </a>
+                    <!--  -->
                 </div>
             </div>
             <!--  -->
@@ -210,5 +210,8 @@
         </div>
     </div>
 
+<script>
+    
+// @@@@@@@@@@@@@@@@@@@@@@@
 
-    <?php echo wp_footer(); ?>
+</script>
