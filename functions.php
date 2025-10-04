@@ -438,7 +438,4 @@ function remove_cart_item() {
 
 
 
-
-
-
 ?>

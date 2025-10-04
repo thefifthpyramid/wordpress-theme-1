@@ -99,7 +99,9 @@
 
             <div class="col-md-4 col-lg-6 text-center">
                 <div class="position-relative ps-4">
-                    <?php get_search_form(); ?>
+                    <!-- Search -->
+                        <?php get_search_form(); ?>
+                    <!-- Search -->
                 </div>
             </div>
 
