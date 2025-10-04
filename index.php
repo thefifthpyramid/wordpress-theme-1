@@ -66,7 +66,7 @@
         <!--  -->
         <div class="col-12 col-lg-5 col-xl-3 wow fadeInRight" data-wow-delay="0.1s">
     <?php
-    // جلب أعلى منتج عليه خصم
+    // last two product with offer
     $args = array(
         'post_type'      => 'product',
         'posts_per_page' => 1,

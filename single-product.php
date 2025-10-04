@@ -7,14 +7,7 @@ defined('ABSPATH') || exit;
 <!-- Navbar & Hero End -->
 
 <!-- Single Page Header start -->
-<div class="container-fluid page-header py-5">
-    <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">Single Product</h1>
-    <ol class="breadcrumb justify-content-center mb-0 wow fadeInUp" data-wow-delay="0.3s">
-        <li class="breadcrumb-item"><a href="#">Home</a></li>
-        <li class="breadcrumb-item"><a href="#">Pages</a></li>
-        <li class="breadcrumb-item active text-white">Single Product</li>
-    </ol>
-</div>
+<?php get_template_part("template-parts/breadcrumb")?>
 <!-- Single Page Header End -->
 
 
@@ -75,7 +68,7 @@ defined('ABSPATH') || exit;
     <h4 class="mb-3">Featured products</h4>
 
     <?php
-    // استدعاء المنتجات (6 منتجات فقط كمثال)
+    // last 6 products 
     $args = array(
         'post_type' => 'product',
         'posts_per_page' => 6,
@@ -98,7 +91,7 @@ defined('ABSPATH') || exit;
                 <img src="<?php echo esc_url($image); ?>" class="img-fluid rounded" alt="<?php echo esc_attr($title); ?>">
             </div>
             <div>
-                <h6 class="mb-2"><?php echo esc_html($title); ?></h6>
+                <a href="<?php the_permalink(); ?>" class="mb-2"><?php echo esc_html($title); ?></a>
                 <div class="d-flex mb-2">
                     <?php
                     for($i=1; $i<=5; $i++){
@@ -112,9 +105,9 @@ defined('ABSPATH') || exit;
                 </div>
                 <div class="d-flex mb-2">
                     <h5 class="fw-bold me-2"><?php echo $price; ?></h5>
-                    <?php if($product->is_on_sale()): ?>
+                    <!-- <?php if($product->is_on_sale()): ?>
                         <h5 class="text-danger text-decoration-line-through"><?php echo wc_price($regular_price); ?></h5>
-                    <?php endif; ?>
+                    <?php endif; ?> -->
                 </div>
             </div>
         </div>

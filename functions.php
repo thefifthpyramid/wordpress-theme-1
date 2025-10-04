@@ -411,7 +411,27 @@ function remove_cart_item() {
 === End cart page
 */
 
+// add_action('after_setup_theme', function() {
+//     add_theme_support('woocommerce');
+// });
 
+// //  WooCommerce 
+// add_filter('woocommerce_locate_template', function($template, $template_name, $template_path) {
+//     // the source link
+//     $theme_path = get_stylesheet_directory() . '/woocommerce/';
+
+//     // use theme template if its exist
+//     if (file_exists($theme_path . $template_name)) {
+//         return $theme_path . $template_name;
+//     }
+
+//     // or use WooCommerce pages
+//     if (file_exists(get_stylesheet_directory() . '/' . $template_name)) {
+//         return get_stylesheet_directory() . '/' . $template_name;
+//     }
+
+//     return $template;
+// }, 10, 3);
 
 
 

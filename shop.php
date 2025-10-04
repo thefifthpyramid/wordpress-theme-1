@@ -7,13 +7,9 @@
 <!-- Navbar & Hero End -->
 
 <!-- Single Page Header start -->
-<div class="container-fluid page-header py-5">
-    <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">Shop Page</h1>
-    <ol class="breadcrumb justify-content-center mb-0 wow fadeInUp" data-wow-delay="0.3s">
-        <li class="breadcrumb-item"><a href="#">Home</a></li>
-        <li class="breadcrumb-item active text-white">Shop</li>
-    </ol>
-</div>
+<!-- Single Page Header start -->
+<?php get_template_part("template-parts/breadcrumb")?>
+<!-- Single Page Header End -->
 <!-- Single Page Header End -->
 
 <!-- Services Start -->
@@ -95,7 +91,7 @@
     <div class="container">
         <div class="row g-4">
             <?php
-            // جلب أعلى منتجين عليهما خصم
+            // top two product with offer
             $args = array(
                 'post_type'      => 'product',
                 'posts_per_page' => 2,
