@@ -16,7 +16,7 @@
 </div>
 <!-- Single Page Header End -->
 
-<!-- Searvices Start -->
+<!-- Services Start -->
 <div class="container-fluid px-0">
     <div class="row g-0">
         <div class="col-6 col-md-4 col-lg-2 border-start border-end wow fadeInUp" data-wow-delay="0.1s">
@@ -87,7 +87,7 @@
         </div>
     </div>
 </div>
-<!-- Searvices End -->
+<!-- Services End -->
 
 
 <!-- Products Offer Start -->
@@ -321,18 +321,18 @@
                 <!--  -->
                 <div class="row g-4">
                     <!-- search -->
-<div class="col-xl-7">
-    <div class="input-group w-100 mx-auto d-flex">
-        <?php $shop_page_url = get_permalink( wc_get_page_id( 'shop' ) ); ?>
-        <form role="search" method="get" class="w-100 d-flex" action="<?php echo esc_url( $shop_page_url ); ?>">
-            <input type="search" class="form-control p-3" placeholder="keywords" value="<?php echo get_search_query(); ?>" name="s" aria-describedby="search-icon-1">
-            <input type="hidden" name="post_type" value="product" />
-            <button type="submit" class="btn btn-primary p-3" id="search-icon-1">
-                <i class="fa fa-search"></i>
-            </button>
-        </form>
-    </div>
-</div>
+                    <div class="col-xl-7">
+                        <div class="input-group w-100 mx-auto d-flex">
+                            <?php $shop_page_url = get_permalink(wc_get_page_id('shop')); ?>
+                            <form role="search" method="get" class="w-100 d-flex" action="<?php echo esc_url($shop_page_url); ?>">
+                                <input type="search" class="form-control p-3" placeholder="keywords" value="<?php echo get_search_query(); ?>" name="s" aria-describedby="search-icon-1">
+                                <input type="hidden" name="post_type" value="product" />
+                                <button type="submit" class="btn btn-primary p-3" id="search-icon-1">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
 
 
                     <!-- Sort By -->
@@ -380,150 +380,150 @@
 
                 <!--  -->
                 <div class="tab-content">
-    <!-- Grid View -->
-    <div id="tab-5" class="tab-pane fade show p-0 active">
-        <div class="row g-4 product">
-            <?php
-            // WooCommerce Query
-            $args = array(
-                'post_type'      => 'product',
-                'posts_per_page' => 6,
-                'orderby'        => isset($_GET['orderby']) ? wc_clean($_GET['orderby']) : 'date',
-                'order'          => 'DESC'
-            );
+                    <!-- Grid View -->
+                    <div id="tab-5" class="tab-pane fade show p-0 active">
+                        <div class="row g-4 product">
+                            <?php
+                            // WooCommerce Query
+                            $args = array(
+                                'post_type'      => 'product',
+                                'posts_per_page' => 6,
+                                'orderby'        => isset($_GET['orderby']) ? wc_clean($_GET['orderby']) : 'date',
+                                'order'          => 'DESC'
+                            );
 
-            // إضافة البحث إذا موجود
-            if ( isset($_GET['s']) && !empty($_GET['s']) ) {
-                $args['s'] = sanitize_text_field($_GET['s']);
-            }
+                            // إضافة البحث إذا موجود
+                            if (isset($_GET['s']) && !empty($_GET['s'])) {
+                                $args['s'] = sanitize_text_field($_GET['s']);
+                            }
 
-            $loop = new WP_Query($args);
+                            $loop = new WP_Query($args);
 
-            if ( $loop->have_posts() ) :
-                while ( $loop->have_posts() ) : $loop->the_post();
-                    global $product;
-                    $image_url = wp_get_attachment_url($product->get_image_id());
-            ?>
-            <div class="col-lg-4">
-                <div class="product-item rounded wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="product-item-inner border rounded">
-                        <div class="product-item-inner-item">
-                            <img src="<?php echo esc_url($image_url); ?>" class="img-fluid w-100 rounded-top" alt="">
-                            <?php if ($product->is_on_sale()) : ?>
-                                <div class="product-new">New</div>
-                            <?php endif; ?>
-                            <div class="product-details">
-                                <a href="<?php the_permalink(); ?>"><i class="fa fa-eye fa-1x"></i></a>
-                            </div>
-                        </div>
-                        <div class="text-center rounded-bottom p-4">
-                            <a href="<?php the_permalink(); ?>" class="d-block mb-2"><?php the_title(); ?></a>
-                            <a href="<?php the_permalink(); ?>" class="d-block h4"><?php echo wp_trim_words(get_the_title(), 5, ''); ?></a>
-                            <?php if ($product->is_on_sale()) : ?>
-                                <del class="me-2 fs-5"><?php echo wc_price($product->get_regular_price()); ?></del>
-                                <span class="text-primary fs-5"><?php echo wc_price($product->get_sale_price()); ?></span>
-                            <?php else: ?>
-                                <span class="text-primary fs-5"><?php echo wc_price($product->get_regular_price()); ?></span>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                    <div class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0">
-                        <a href="<?php echo esc_url($product->add_to_cart_url()); ?>" class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"><i class="fas fa-shopping-cart me-2"></i> Add To Cart</a>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="d-flex">
-                                <?php
-                                $average = $product->get_average_rating();
-                                for ($i = 1; $i <= 5; $i++) {
-                                    echo '<i class="fas fa-star' . ($i <= $average ? ' text-primary' : '') . '"></i>';
-                                }
-                                ?>
-                            </div>
-                            <div class="d-flex">
-                                <a href="<?php the_permalink(); ?>" class="text-primary d-flex align-items-center justify-content-center me-3"><span class="rounded-circle btn-sm-square border"><i class="fas fa-random"></i></span></a>
-                                <a href="#" class="text-primary d-flex align-items-center justify-content-center me-0"><span class="rounded-circle btn-sm-square border"><i class="fas fa-heart"></i></span></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <?php
-                endwhile;
-                wp_reset_postdata();
-            else:
-                echo '<p class="text-center">No products found.</p>';
-            endif;
-            ?>
+                            if ($loop->have_posts()) :
+                                while ($loop->have_posts()) : $loop->the_post();
+                                    global $product;
+                                    $image_url = wp_get_attachment_url($product->get_image_id());
+                            ?>
+                                    <div class="col-lg-4">
+                                        <div class="product-item rounded wow fadeInUp" data-wow-delay="0.1s">
+                                            <div class="product-item-inner border rounded">
+                                                <div class="product-item-inner-item">
+                                                    <img src="<?php echo esc_url($image_url); ?>" class="img-fluid w-100 rounded-top" alt="">
+                                                    <?php if ($product->is_on_sale()) : ?>
+                                                        <div class="product-new">New</div>
+                                                    <?php endif; ?>
+                                                    <div class="product-details">
+                                                        <a href="<?php the_permalink(); ?>"><i class="fa fa-eye fa-1x"></i></a>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center rounded-bottom p-4">
+                                                    <a href="<?php the_permalink(); ?>" class="d-block mb-2"><?php the_title(); ?></a>
+                                                    <a href="<?php the_permalink(); ?>" class="d-block h4"><?php echo wp_trim_words(get_the_title(), 5, ''); ?></a>
+                                                    <?php if ($product->is_on_sale()) : ?>
+                                                        <del class="me-2 fs-5"><?php echo wc_price($product->get_regular_price()); ?></del>
+                                                        <span class="text-primary fs-5"><?php echo wc_price($product->get_sale_price()); ?></span>
+                                                    <?php else: ?>
+                                                        <span class="text-primary fs-5"><?php echo wc_price($product->get_regular_price()); ?></span>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                            <div class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0">
+                                                <a href="<?php echo esc_url($product->add_to_cart_url()); ?>" class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"><i class="fas fa-shopping-cart me-2"></i> Add To Cart</a>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div class="d-flex">
+                                                        <?php
+                                                        $average = $product->get_average_rating();
+                                                        for ($i = 1; $i <= 5; $i++) {
+                                                            echo '<i class="fas fa-star' . ($i <= $average ? ' text-primary' : '') . '"></i>';
+                                                        }
+                                                        ?>
+                                                    </div>
+                                                    <div class="d-flex">
+                                                        <a href="<?php the_permalink(); ?>" class="text-primary d-flex align-items-center justify-content-center me-3"><span class="rounded-circle btn-sm-square border"><i class="fas fa-random"></i></span></a>
+                                                        <a href="#" class="text-primary d-flex align-items-center justify-content-center me-0"><span class="rounded-circle btn-sm-square border"><i class="fas fa-heart"></i></span></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            <?php
+                                endwhile;
+                                wp_reset_postdata();
+                            else:
+                                echo '<p class="text-center">No products found.</p>';
+                            endif;
+                            ?>
 
-            <!-- Pagination -->
-            <div class="col-12 wow fadeInUp" data-wow-delay="0.1s">
-                <div class="pagination d-flex justify-content-center mt-5">
-                    <?php
-                    // Pagination for WooCommerce
-                    echo paginate_links( array(
-                        'total'   => $loop->max_num_pages,
-                        'prev_text' => '&laquo;',
-                        'next_text' => '&raquo;',
-                    ) );
-                    ?>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- List View -->
-    <div id="tab-6" class="products tab-pane fade show p-0">
-        <div class="row g-4 products-mini">
-            <?php
-            // إعادة استخدام نفس $args
-            $loop = new WP_Query($args);
-            if ( $loop->have_posts() ) :
-                while ( $loop->have_posts() ) : $loop->the_post();
-                    global $product;
-                    $image_url = wp_get_attachment_url($product->get_image_id());
-            ?>
-            <div class="col-lg-6">
-                <div class="products-mini-item border">
-                    <div class="row g-0">
-                        <div class="col-5">
-                            <div class="products-mini-img border-end h-100">
-                                <img src="<?php echo esc_url($image_url); ?>" class="img-fluid w-100 h-100" alt="Image">
-                                <div class="products-mini-icon rounded-circle bg-primary">
-                                    <a href="<?php the_permalink(); ?>"><i class="fa fa-eye fa-1x text-white"></i></a>
+                            <!-- Pagination -->
+                            <div class="col-12 wow fadeInUp" data-wow-delay="0.1s">
+                                <div class="pagination d-flex justify-content-center mt-5">
+                                    <?php
+                                    // Pagination for WooCommerce
+                                    echo paginate_links(array(
+                                        'total'   => $loop->max_num_pages,
+                                        'prev_text' => '&laquo;',
+                                        'next_text' => '&raquo;',
+                                    ));
+                                    ?>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-7">
-                            <div class="products-mini-content p-3">
-                                <a href="<?php the_permalink(); ?>" class="d-block mb-2"><?php the_title(); ?></a>
-                                <a href="<?php the_permalink(); ?>" class="d-block h4"><?php echo wp_trim_words(get_the_title(), 5, ''); ?></a>
-                                <?php if ($product->is_on_sale()) : ?>
-                                    <del class="me-2 fs-5"><?php echo wc_price($product->get_regular_price()); ?></del>
-                                    <span class="text-primary fs-5"><?php echo wc_price($product->get_sale_price()); ?></span>
-                                <?php else: ?>
-                                    <span class="text-primary fs-5"><?php echo wc_price($product->get_regular_price()); ?></span>
-                                <?php endif; ?>
-                            </div>
-                        </div>
                     </div>
-                    <div class="products-mini-add border p-3">
-                        <a href="<?php echo esc_url($product->add_to_cart_url()); ?>" class="btn btn-primary border-secondary rounded-pill py-2 px-4"><i class="fas fa-shopping-cart me-2"></i> Add To Cart</a>
-                        <div class="d-flex">
-                            <a href="<?php the_permalink(); ?>" class="text-primary d-flex align-items-center justify-content-center me-3"><span class="rounded-circle btn-sm-square border"><i class="fas fa-random"></i></span></a>
-                            <a href="#" class="text-primary d-flex align-items-center justify-content-center me-0"><span class="rounded-circle btn-sm-square border"><i class="fas fa-heart"></i></span></a>
+
+                    <!-- List View -->
+                    <div id="tab-6" class="products tab-pane fade show p-0">
+                        <div class="row g-4 products-mini">
+                            <?php
+                            // إعادة استخدام نفس $args
+                            $loop = new WP_Query($args);
+                            if ($loop->have_posts()) :
+                                while ($loop->have_posts()) : $loop->the_post();
+                                    global $product;
+                                    $image_url = wp_get_attachment_url($product->get_image_id());
+                            ?>
+                                    <div class="col-lg-6">
+                                        <div class="products-mini-item border">
+                                            <div class="row g-0">
+                                                <div class="col-5">
+                                                    <div class="products-mini-img border-end h-100">
+                                                        <img src="<?php echo esc_url($image_url); ?>" class="img-fluid w-100 h-100" alt="Image">
+                                                        <div class="products-mini-icon rounded-circle bg-primary">
+                                                            <a href="<?php the_permalink(); ?>"><i class="fa fa-eye fa-1x text-white"></i></a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-7">
+                                                    <div class="products-mini-content p-3">
+                                                        <a href="<?php the_permalink(); ?>" class="d-block mb-2"><?php the_title(); ?></a>
+                                                        <a href="<?php the_permalink(); ?>" class="d-block h4"><?php echo wp_trim_words(get_the_title(), 5, ''); ?></a>
+                                                        <?php if ($product->is_on_sale()) : ?>
+                                                            <del class="me-2 fs-5"><?php echo wc_price($product->get_regular_price()); ?></del>
+                                                            <span class="text-primary fs-5"><?php echo wc_price($product->get_sale_price()); ?></span>
+                                                        <?php else: ?>
+                                                            <span class="text-primary fs-5"><?php echo wc_price($product->get_regular_price()); ?></span>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="products-mini-add border p-3">
+                                                <a href="<?php echo esc_url($product->add_to_cart_url()); ?>" class="btn btn-primary border-secondary rounded-pill py-2 px-4"><i class="fas fa-shopping-cart me-2"></i> Add To Cart</a>
+                                                <div class="d-flex">
+                                                    <a href="<?php the_permalink(); ?>" class="text-primary d-flex align-items-center justify-content-center me-3"><span class="rounded-circle btn-sm-square border"><i class="fas fa-random"></i></span></a>
+                                                    <a href="#" class="text-primary d-flex align-items-center justify-content-center me-0"><span class="rounded-circle btn-sm-square border"><i class="fas fa-heart"></i></span></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            <?php
+                                endwhile;
+                                wp_reset_postdata();
+                            else:
+                                echo '<p class="text-center">No products found.</p>';
+                            endif;
+                            ?>
                         </div>
                     </div>
                 </div>
-            </div>
-            <?php
-                endwhile;
-                wp_reset_postdata();
-            else:
-                echo '<p class="text-center">No products found.</p>';
-            endif;
-            ?>
-        </div>
-    </div>
-</div>
 
 
                 <!--  -->

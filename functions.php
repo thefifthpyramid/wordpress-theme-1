@@ -384,7 +384,9 @@ function mytheme_fix_search_redirect() {
     }
 }
 
-
+/*
+=== cart page
+*/
 // cart page - updating the products number
 add_action('wp_ajax_update_cart_item_qty', 'update_cart_item_qty');
 add_action('wp_ajax_nopriv_update_cart_item_qty', 'update_cart_item_qty');
@@ -405,5 +407,38 @@ function remove_cart_item() {
     WC()->cart->remove_cart_item($cart_item_key);
     wp_die();
 }
+/*
+=== End cart page
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ?>
